@@ -1,31 +1,173 @@
+---
+import '@fontsource-variable/eb-garamond/wght.css';
+import '../styles/global.css';
+import { jobs, skills } from '../data/jobs';
+
+const title = 'Chi Pham Thanh, senior backend engineer';
+const description = 'Senior backend engineer with 7+ years building products that people rely on for work, money and deliveries, across healthcare, blockchain, logistics and payments.';
+const signOff = 'Made in Ho Chi Minh City.';
+/** Position in the reveal order. */
+const at = (i: number) => `--i:${i}`;
+---
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="The personal portfolio of 0x0kurooo." />
-    <title>0x0kurooo | Portfolio</title>
-    <link rel="canonical" href={Astro.site?.href} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <main>
-      <h1>0x0kurooo</h1>
-      <p>Résumé and portfolio coming soon.</p>
-      <a href="https://github.com/0x0kurooo">Find me on GitHub</a>
+      <header>
+        <h1 class="serif muted reveal" style={at(1)}>Chi Pham Thanh</h1>
+        <p class="serif reveal" style={at(2)}>
+          Senior backend engineer with 7+ years building products that people rely on for work, money and deliveries. Currently at <a class="link" href="https://getlivo.com/en" data-magnet="1.5 5 8">Livo</a>.
+        </p>
+      </header>
+
+      <section class="companies" aria-label="Companies">
+        <ul>
+          {jobs.map((j, i) => (
+            <li class="reveal" style={at(3 + i)}>
+              <a class:list={['company', { now: i === 0 }]} href={j.site} data-magnet="-2 14 24">
+                <span class="tile" aria-hidden="true"><i style={`--mark:url("${j.mark}")`}></i></span>
+                <span><span>{j.company}</span><span>{j.role}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="about">
+        <hr class="reveal" style={at(9)} />
+        <h2 class="reveal" id="about" style={at(10)}>About</h2>
+        <p class="reveal" style={at(11)}>
+          I start from the user’s problem, own the system from architecture to release, then measure whether it worked. I have done that across healthcare, blockchain, logistics and payments. Based in Ho Chi Minh City, open to relocating.
+        </p>
+      </section>
+
+      <section aria-labelledby="work">
+        <hr class="reveal" style={at(12)} />
+        <h2 class="reveal" id="work" style={at(13)}>Work</h2>
+        <ul class="work">
+          {jobs.map((j, i) => (
+            <li class="reveal" style={at(14 + i)}>
+              <a href={`#${j.id}`} aria-haspopup="dialog" data-magnet="0 10 8"><span>{j.title}</span><span class="muted">{j.years}</span></a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="skills">
+        <hr class="reveal" style={at(20)} />
+        <h2 class="reveal" id="skills" style={at(21)}>Skills</h2>
+        <dl class="reveal" style={at(22)}>
+          {skills.map(([name, list]) => <div><dt>{name}</dt><dd>{list}</dd></div>)}
+        </dl>
+      </section>
+
+      <section aria-labelledby="education">
+        <hr class="reveal" style={at(23)} />
+        <h2 class="reveal" id="education" style={at(24)}>Education</h2>
+        <dl class="reveal" style={at(25)}>
+          <div><dt>Bachelor of Information Systems<br /><span class="muted">University of Science, VNU-HCM</span></dt><dd>2015 to 2020</dd></div>
+        </dl>
+      </section>
+
+      <footer>
+        <p class="serif muted reveal" style={at(26)}>
+          Say hello by <a class="link" href="mailto:thanhchi.fit.hcmus@gmail.com" data-magnet="1.5 5 8">email</a>, or find me on <a class="link" href="https://www.linkedin.com/in/0x0kuro/" data-magnet="1.5 5 8">LinkedIn</a> and <a class="link" href="https://github.com/0x0kurooo" data-magnet="1.5 5 8">GitHub</a>
+        </p>
+        <p class="sign" aria-label={signOff}><span aria-hidden="true">{[...signOff].map((c) => <span>{c}</span>)}</span></p>
+      </footer>
     </main>
+
+    {jobs.map((j) => (
+      <dialog id={j.id} aria-labelledby={`${j.id}-title`}>
+        <form method="dialog"><button aria-label="Close" data-magnet="4 4 20"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg></button></form>
+        <svg class="ring" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" /><circle cx="9" cy="9" r="8" pathLength="1" /></svg>
+        <div class="scroll" tabindex="-1">
+          <article>
+            <h2 class="serif" id={`${j.id}-title`}>{j.title}</h2>
+            <p class="serif muted">{j.company}, {j.dates}</p>
+            <hr />
+            <p class="muted">{j.role}. {j.about}</p>
+            <ul class="points">{j.points.map((p) => <li>{p}</li>)}</ul>
+            <p class="muted">Built with {j.stack}.</p>
+          </article>
+        </div>
+      </dialog>
+    ))}
+
+    <script>
+      import { startCursor } from '../scripts/cursor';
+
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Stories: each opens in a sheet and has its own address, so Back closes it and links can be shared.
+      const raiseCursor = matchMedia('(hover: hover) and (pointer: fine)').matches ? startCursor() : () => {};
+      const home = location.pathname + location.search;
+      let openedHere = false;
+      const sync = () => {
+        const id = location.hash.slice(1);
+        document.querySelectorAll<HTMLDialogElement>('dialog').forEach((d) => {
+          if (d.id === id && !d.open) {
+            d.showModal();
+            const scroll = d.querySelector<HTMLElement>('.scroll')!;
+            scroll.scrollTop = 0;
+            scroll.focus();
+            raiseCursor();
+          } else if (d.id !== id && d.open) d.close();
+        });
+      };
+      document.querySelectorAll('.work a').forEach((a) => a.addEventListener('click', () => (openedHere = true)));
+      document.querySelectorAll<HTMLDialogElement>('dialog').forEach((d) => {
+        // The ring in the corner fills as you read; it stands in for the scrollbar.
+        const scroll = d.querySelector<HTMLElement>('.scroll')!;
+        const read = () => {
+          const room = scroll.scrollHeight - scroll.clientHeight;
+          d.classList.toggle('fits', room < 2);
+          d.style.setProperty('--read', String(room < 2 ? 1 : Math.min(1, Math.max(0, scroll.scrollTop / room))));
+        };
+        scroll.addEventListener('scroll', read, { passive: true });
+        new ResizeObserver(read).observe(scroll);
+        d.addEventListener('click', (e) => e.target === d && d.close());
+        d.addEventListener('close', () => {
+          raiseCursor();
+          document.querySelector<HTMLElement>(`.work a[href="#${d.id}"]`)!.focus({ preventScroll: true });
+          if (location.hash !== `#${d.id}`) return;
+          if (openedHere) history.back();
+          else history.replaceState(null, '', home);
+          openedHere = false;
+        });
+      });
+      addEventListener('hashchange', sync);
+      sync();
+
+      // Sign-off: types itself once it is on screen.
+      const sign = document.querySelector<HTMLElement>('.sign')!;
+      const letters = [...sign.querySelectorAll<HTMLElement>('span > span')];
+      new IntersectionObserver((entries, seen) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        seen.disconnect();
+        if (calm) return sign.classList.add('done');
+        letters.forEach((l, i) => setTimeout(() => {
+          letters[i - 1]?.classList.remove('caret');
+          l.classList.add('typed', 'caret');
+          if (i === letters.length - 1) sign.classList.add('done');
+        }, 300 + i * 55));
+      }, { threshold: 0.5 }).observe(sign);
+    </script>
   </body>
 </html>
-
-<style>
-  body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    line-height: 1.6;
-  }
-
-  main {
-    max-width: 42rem;
-    margin: 12vh auto;
-    padding: 0 1.5rem;
-  }
-</style>

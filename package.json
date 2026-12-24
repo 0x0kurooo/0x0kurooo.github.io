@@ -11,6 +11,7 @@
     "node": ">=24.15.0"
   },
   "dependencies": {
+    "@fontsource-variable/eb-garamond": "^5.3.1",
     "astro": "^7.5.0"
   }
 }
