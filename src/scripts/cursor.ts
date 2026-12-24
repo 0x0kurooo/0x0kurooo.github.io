@@ -72,6 +72,8 @@ function textAt(x: number, y: number): Box | null {
 }
 
 export function startCursor() {
+  // Without popovers the cursor can't sit above an open story, so keep the normal one.
+  if (!('popover' in HTMLElement.prototype)) return () => {};
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const make = (name: string) => {
@@ -130,7 +132,8 @@ export function startCursor() {
   const aim = (under: Element | null) => {
     if (!mouse) return;
     const before = magnet;
-    magnet = under?.closest<HTMLElement>('[data-magnet]') ?? null;
+    // A text selection dragged over a magnet stays a text selection.
+    magnet = selecting ? null : under?.closest<HTMLElement>('[data-magnet]') ?? null;
     if (before && before !== magnet) leans.get(before)!.target = [0, 0];
     if (magnet) caret = null;
     else if (!selecting) caret = textAt(mouse.x, mouse.y);

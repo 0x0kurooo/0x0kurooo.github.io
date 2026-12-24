@@ -176,5 +176,5 @@ article .points { display: grid; gap: 20px; margin: 32px 0; text-wrap: pretty; }
   .js .reveal { animation: none; }
   .js .sign > span > span:not(.typed) { opacity: 1; }
   .sign.done .caret { animation: none; }
-  .cursor > *, dialog, dialog::backdrop { transition: none; }
+  a, .link, .company, .work a, .cursor > *, dialog, dialog::backdrop, dialog button { transition: none; }
 }
