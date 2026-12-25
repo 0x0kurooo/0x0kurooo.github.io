@@ -4,8 +4,7 @@ import '../styles/global.css';
 import { jobs, skills } from '../data/jobs';
 
 const title = 'Chi Pham Thanh, senior backend engineer';
-const description = 'Senior backend engineer with 7+ years building products that people rely on for work, money and deliveries, across healthcare, blockchain, logistics and payments.';
-const signOff = 'Made in Ho Chi Minh City.';
+const description = 'Senior backend engineer with 7+ years in healthcare, blockchain, logistics and payments. Based in Ho Chi Minh City, open to relocating.';
 /** Position in the reveal order. */
 const at = (i: number) => `--i:${i}`;
 ---
@@ -31,66 +30,45 @@ const at = (i: number) => `--i:${i}`;
     <main>
       <header>
         <h1 class="serif muted reveal" style={at(1)}>Chi Pham Thanh</h1>
-        <p class="serif reveal" style={at(2)}>
-          Senior backend engineer with 7+ years building products that people rely on for work, money and deliveries. Currently at <a class="link" href="https://getlivo.com/en" data-magnet="1.5 5 8">Livo</a>.
-        </p>
+        <p class="serif reveal" style={at(2)}>{description}</p>
+        <ul class="contact reveal" style={at(3)}>
+          <li><a class="link" href="mailto:thanhchi.fit.hcmus@gmail.com" data-magnet="1.5 5 8">Email</a></li>
+          <li><a class="link" href="https://www.linkedin.com/in/0x0kuro/" data-magnet="1.5 5 8">LinkedIn</a></li>
+          <li><a class="link" href="https://github.com/0x0kurooo" data-magnet="1.5 5 8">GitHub</a></li>
+        </ul>
       </header>
 
-      <section class="companies" aria-label="Companies">
-        <ul>
+      <section aria-labelledby="work">
+        <h2 class="reveal" id="work" style={at(4)}>Work</h2>
+        <ul class="work">
           {jobs.map((j, i) => (
-            <li class="reveal" style={at(3 + i)}>
-              <a class:list={['company', { now: i === 0 }]} href={j.site} data-magnet="-2 14 24">
+            <li class="reveal" style={at(5 + i)}>
+              <a class:list={{ now: i === 0 }} href={`#${j.id}`} aria-haspopup="dialog" data-magnet="0 14 20">
                 <span class="tile" aria-hidden="true"><i style={`--mark:url("${j.mark}")`}></i></span>
-                <span><span>{j.company}</span><span>{j.role}</span></span>
+                <span class="what"><span>{j.company}</span><span class="muted">{j.title}</span></span>
+                <span class="muted years">{j.years}</span>
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
               </a>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="about">
-        <hr class="reveal" style={at(9)} />
-        <h2 class="reveal" id="about" style={at(10)}>About</h2>
-        <p class="reveal" style={at(11)}>
-          I start from the user’s problem, own the system from architecture to release, then measure whether it worked. I have done that across healthcare, blockchain, logistics and payments. Based in Ho Chi Minh City, open to relocating.
-        </p>
-      </section>
-
-      <section aria-labelledby="work">
-        <hr class="reveal" style={at(12)} />
-        <h2 class="reveal" id="work" style={at(13)}>Work</h2>
-        <ul class="work">
-          {jobs.map((j, i) => (
-            <li class="reveal" style={at(14 + i)}>
-              <a href={`#${j.id}`} aria-haspopup="dialog" data-magnet="0 10 8"><span>{j.title}</span><span class="muted">{j.years}</span></a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section aria-labelledby="skills">
-        <hr class="reveal" style={at(20)} />
-        <h2 class="reveal" id="skills" style={at(21)}>Skills</h2>
-        <dl class="reveal" style={at(22)}>
+        <hr class="reveal" style={at(11)} />
+        <h2 class="reveal" id="skills" style={at(12)}>Skills</h2>
+        <dl class="reveal" style={at(13)}>
           {skills.map(([name, list]) => <div><dt>{name}</dt><dd>{list}</dd></div>)}
         </dl>
       </section>
 
       <section aria-labelledby="education">
-        <hr class="reveal" style={at(23)} />
-        <h2 class="reveal" id="education" style={at(24)}>Education</h2>
-        <dl class="reveal" style={at(25)}>
+        <hr class="reveal" style={at(14)} />
+        <h2 class="reveal" id="education" style={at(15)}>Education</h2>
+        <dl class="reveal" style={at(16)}>
           <div><dt>Bachelor of Information Systems<br /><span class="muted">University of Science, VNU-HCM</span></dt><dd>2015 to 2020</dd></div>
         </dl>
       </section>
-
-      <footer>
-        <p class="serif muted reveal" style={at(26)}>
-          Say hello by <a class="link" href="mailto:thanhchi.fit.hcmus@gmail.com" data-magnet="1.5 5 8">email</a>, or find me on <a class="link" href="https://www.linkedin.com/in/0x0kuro/" data-magnet="1.5 5 8">LinkedIn</a> and <a class="link" href="https://github.com/0x0kurooo" data-magnet="1.5 5 8">GitHub</a>
-        </p>
-        <p class="sign" aria-label={signOff}><span aria-hidden="true">{[...signOff].map((c) => <span>{c}</span>)}</span></p>
-      </footer>
     </main>
 
     {jobs.map((j) => (
@@ -100,7 +78,7 @@ const at = (i: number) => `--i:${i}`;
         <div class="scroll" tabindex="-1">
           <article>
             <h2 class="serif" id={`${j.id}-title`}>{j.title}</h2>
-            <p class="serif muted">{j.company}, {j.dates}</p>
+            <p class="serif muted"><a class="link" href={j.site} data-magnet="1.5 5 8">{j.company}</a>, {j.dates}</p>
             <hr />
             <p class="muted">{j.role}. {j.about}</p>
             <ul class="points">{j.points.map((p) => <li>{p}</li>)}</ul>
@@ -112,8 +90,6 @@ const at = (i: number) => `--i:${i}`;
 
     <script>
       import { startCursor } from '../scripts/cursor';
-
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // Stories: each opens in a sheet and has its own address, so Back closes it and links can be shared.
       const raiseCursor = matchMedia('(hover: hover) and (pointer: fine)').matches ? startCursor() : () => {};
@@ -154,20 +130,6 @@ const at = (i: number) => `--i:${i}`;
       });
       addEventListener('hashchange', sync);
       sync();
-
-      // Sign-off: types itself once it is on screen.
-      const sign = document.querySelector<HTMLElement>('.sign')!;
-      const letters = [...sign.querySelectorAll<HTMLElement>('span > span')];
-      new IntersectionObserver((entries, seen) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        seen.disconnect();
-        if (calm) return sign.classList.add('done');
-        letters.forEach((l, i) => setTimeout(() => {
-          letters[i - 1]?.classList.remove('caret');
-          l.classList.add('typed', 'caret');
-          if (i === letters.length - 1) sign.classList.add('done');
-        }, 300 + i * 55));
-      }, { threshold: 0.5 }).observe(sign);
     </script>
   </body>
 </html>

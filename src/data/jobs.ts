@@ -34,7 +34,7 @@ export const jobs: Job[] = [
     role: 'Software Engineer',
     years: '2025 to now',
     dates: 'July 2025 to now',
-    title: 'Healthcare shifts that price themselves',
+    title: 'Automatic pricing for healthcare shifts',
     about: 'Healthcare staffing marketplace, with 114K shifts published in 2026.',
     points: [
       'Ended manual pricing for healthcare shifts by designing a pricing engine that adapts to each facility, clinical role and billing unit. Released with A/B testing, it now prices 99% of new shifts, 84K of them in 2026.',
@@ -52,7 +52,7 @@ export const jobs: Job[] = [
     role: 'Software Engineer',
     years: '2023 to 2025',
     dates: 'November 2023 to July 2025',
-    title: 'Faster blockchain data at half the database load',
+    title: 'Faster blockchain queries at half the database CPU',
     about: 'Infrastructure for Ronin, a blockchain that grew from 220K to 2.2M peak daily active addresses in 2024.',
     points: [
       'Kept on-chain data available to Ronin apps 99.99% of the time with a rebuilt RPC layer, peaking at 20K requests a second.',
@@ -69,7 +69,7 @@ export const jobs: Job[] = [
     role: 'Software Engineer',
     years: '2022 to 2023',
     dates: 'December 2022 to November 2023',
-    title: 'A million parcel events a day, in real time',
+    title: 'Real-time tracking for 1M+ parcel events a day',
     about: 'Parcel tracking for e-commerce.',
     points: [
       'Gave online retailers real-time parcel tracking by building an Apache Flink engine that handles 1M+ events a day.',
@@ -85,7 +85,7 @@ export const jobs: Job[] = [
     role: 'Software Engineer',
     years: '2021 to 2022',
     dates: 'July 2021 to August 2022',
-    title: 'A crypto wallet with no key to lose',
+    title: 'Keyless crypto wallet',
     about: 'Cryptocurrency exchange.',
     points: [
       'Removed the risk of losing private keys or seed phrases by designing a keyless wallet with multi-factor recovery.',
@@ -101,7 +101,7 @@ export const jobs: Job[] = [
     role: 'Software Engineer',
     years: '2020 to 2021',
     dates: 'October 2020 to June 2021',
-    title: 'Following a parcel through six countries',
+    title: 'Parcel tracking across six countries',
     about: 'Southeast Asian logistics.',
     points: ['Let customers follow cross-border parcels through six countries by building tracking, webhooks and notifications.'],
     stack: 'Go, Kafka, Redis, MySQL',
@@ -114,7 +114,7 @@ export const jobs: Job[] = [
     role: 'Associate Software Engineer',
     years: '2019 to 2020',
     dates: 'April 2019 to July 2020',
-    title: 'Sending money without leaving the chat',
+    title: 'Transfers and bill splitting in Zalo Chat',
     about: 'Mobile payments.',
     points: ['Let friends send money and split bills without leaving Zalo Chat by building transfers and group settlement.'],
     stack: 'Go, Kafka, gRPC, MySQL',
